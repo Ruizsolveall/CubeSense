@@ -1,0 +1,696 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CubeSense · 魔方私教</title>
+<style>
+*{box-sizing:border-box}body{background:#0a0d14;color:#f3f6fc;font:15px/1.6 system-ui,"PingFang SC",sans-serif;margin:0;--mint:#70ead1;--edge:#29313f}main,header{max-width:1150px;margin:auto;padding:0 28px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:82px}strong{font-size:21px;letter-spacing:-.7px}small,.sub{color:#9daabe;font-size:14px}button,select{font:inherit;border:1px solid #333e50;border-radius:11px;background:#1a212f;color:inherit;padding:10px 17px;cursor:pointer}button:hover{filter:brightness(1.22)}button:disabled{opacity:.4;cursor:default}.primary{background:var(--mint);color:#092521;border:none;font-weight:bold}.link{border:none;background:none;color:#afbdce;padding:7px}h1,h2,p{margin:0}h1{font-size:29px}h2{font-size:22px}nav{margin:26px 0 20px}.layout{display:grid;grid-template-columns:1.42fr 1fr;gap:18px}article,dialog{background:#121823;border:1px solid var(--edge);border-radius:21px;padding:26px;color:inherit}.scene{background:radial-gradient(ellipse at 50% 48%,#243345,#121823 68%);display:flex;flex-direction:column;justify-content:space-between;align-items:center}.scene .row{width:100%}#cube{display:block;width:100%;height:390px;cursor:grab;touch-action:none}.badge{color:var(--mint);font-size:13px;background:#173431;padding:4px 12px;border-radius:30px}.guide{display:flex;flex-direction:column;gap:17px}progress{width:100%;height:6px;border:none;border-radius:6px;overflow:hidden}progress::-webkit-progress-bar{background:#2a3444}progress::-webkit-progress-value{background:var(--mint)}.action{background:#0d121b;border-radius:16px;padding:20px;display:flex;align-items:center;gap:20px;min-height:128px}.symbol{font:bold 42px system-ui;min-width:80px;height:80px;border:2px solid;border-radius:16px;display:grid;place-items:center}.guide button{flex:1}.guide .primary{flex:2;padding:15px 6px}.stretch{margin-top:auto}.steps{display:flex;gap:7px;overflow:hidden}.steps b{display:grid;place-items:center;width:39px;height:39px;background:#202939;border-radius:8px}.steps b:first-child{background:var(--mint);color:#0a2420}.path{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}.path div{border:1px solid var(--edge);border-radius:12px;padding:14px;color:#8491a6}.path span{margin-right:9px;font-size:12px}.path .on{color:var(--mint);border-color:#39796f;background:#122625}dialog{width:min(800px,95vw);max-height:94dvh}dialog::backdrop{background:#040711db}dialog p{margin:11px 0}.tabs{display:flex;gap:5px;margin:14px 0}.tabs button{flex:1;padding:8px 0;border-bottom:3px solid var(--c)}.tabs .sel{background:#384558}.capture{display:flex;gap:25px;align-items:center;justify-content:center}.cam{width:54%;aspect-ratio:1;position:relative;background:#080d16;border-radius:15px;overflow:hidden}video{width:100%;height:100%;object-fit:cover;display:block}.overlay{position:absolute;inset:9%;display:grid;grid-template-columns:repeat(3,1fr);border:2px solid white}.overlay i{border:1px solid #ffffff66;display:grid;place-items:center}.overlay i:after{content:'';width:18%;aspect-ratio:1;border:1px solid white;border-radius:50%}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:192px;margin:12px auto}.grid button,.palette button{aspect-ratio:1;padding:0;color:#121823;font-weight:bold}.palette{display:flex;gap:8px;justify-content:center;margin:12px 0}.palette button{width:30px;border-radius:50%}.palette .sel{outline:2px solid white;outline-offset:3px}#msg{color:#ffc287;font-size:14px}hr{border:none;border-top:1px solid var(--edge);margin:18px 0}#help{width:510px}#help p{color:#bbc8da}footer{padding-bottom:24px;text-align:center} @media(max-width:850px){.layout{grid-template-columns:1fr}.path{grid-template-columns:repeat(3,1fr)}#cube{height:300px}main,header{padding:0 14px}article,dialog{padding:16px}.capture{flex-direction:column;gap:10px}.cam{width:min(100%,300px)}.grid{width:140px}header small{display:none}nav{margin:10px 0}h1{font-size:22px}.path div{padding:8px;font-size:13px}.row{flex-wrap:wrap}button{padding:9px 12px}}
+
+video{transform:scaleX(-1)}.cam{transition:box-shadow .2s}.cam.good{box-shadow:0 0 0 4px var(--mint)}.cam.good .overlay{border-color:var(--mint)}.overlay i:after{box-shadow:0 0 2px black}.cam b{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;background:#0a101bd9;color:#fff;border-radius:12px;padding:1px 10px}
+#holding,#match{max-width:490px}.swatches{display:flex;gap:8px;margin:10px 0 20px}.swatches button{flex:1;padding:10px 0;color:#101725;font-weight:700}.swatches .sel{outline:2px solid var(--mint);outline-offset:3px}.swatches button:disabled{opacity:.15}.dot{display:inline-block;border-radius:50%;width:12px;height:12px;margin-right:5px}.grid .ask{outline:3px solid var(--mint);font-size:24px;color:white}#pose{font-size:14px}#msg{min-height:23px}#live{font-size:14px}#scan .tabs button.saved{color:var(--mint)}.cam .overlay{pointer-events:none}
+
+.auto #editPanel{display:none}.chip{flex:1;text-align:center;background:#202939;border-radius:8px;padding:9px 0;border-bottom:3px solid}#autoPanel{width:245px;text-align:center}#target{margin:18px auto;width:112px;height:112px;display:grid;place-items:center;color:#101620;font-size:38px;font-weight:bold;border-radius:25px}#target:not(:empty){text-shadow:0 1px 3px #ffffff80}#steady{height:9px;margin:17px 0}#autoPanel small{display:block}#autoPanel button{margin-top:12px}.auto .overlay i:nth-child(5){outline:2px solid var(--mint)}@media(max-width:850px){#target{width:56px;height:56px;font-size:18px;margin:5px auto}#steady{margin:4px 0}}
+.overlay i:nth-child(5):after{width:67%;border:1px dashed #ffffffad;box-shadow:none}#lesson{width:100%;background:#101620;padding:14px 18px;border-radius:14px;margin-bottom:13px}#lesson strong{font-size:17px}#lesson p{font-size:14px;color:#c0cce0}details{margin:9px 0 13px}summary{cursor:pointer;color:var(--mint)}.modes{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 18px}.modes small{flex:1;min-width:180px}.steps b:first-child{background:#202939;color:white}.steps b.active,.steps.fast b:first-child{background:var(--mint);color:#0a2420}.steps b.past{opacity:.46}.steps b{width:34px;height:34px}.guide{gap:13px}.guide button{padding:10px}.scene #cube{height:clamp(255px,36vh,370px)}.layout{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}#scan .chip{font-size:13px}html[lang=en] #target{font-size:23px}html[lang=en] .palette{flex-wrap:wrap}html[lang=en] .swatches{flex-wrap:wrap}html[lang=en] .swatches button{min-width:65px}html[lang=en] #grid button{font-size:12px}html[lang=en] .cam b{white-space:normal;width:95%;text-align:center}html[lang=en] .action h2{font-size:19px}@media(max-width:850px){.layout{grid-template-columns:1fr}#scan .tabs{flex-wrap:wrap}.chip{min-width:64px}header{gap:3px}header button{padding:7px}.path div{overflow-wrap:anywhere}html[lang=en] #target{font-size:14px}header strong{font-size:17px}}</style>
+<header><div class="row"><svg width="34" height="38" viewBox="0 0 34 38" fill="#70ead1"><path d="M17 1 32 9 17 17 2 9Z"/><path opacity=".7" d="M1 12 15.5 20V37L1 29Z"/><path opacity=".45" d="M33 12 18.5 20V37L33 29Z"/></svg><strong>CubeSense</strong></div><div class="row"><button onclick="switchLang()">English</button><button class="link" onclick="$('help').showModal()">入门指南　?</button></div></header>
+<main><nav><div><h1>三阶魔方 · 跟练</h1><small id="mode"></small></div><button class="primary" id="scanBtn" onclick="openScan()">⛶　扫描我的魔方</button></nav><div class="modes"><button id="learn" onclick="changeMode(false)">理解教学</button><button id="quick" onclick="changeMode(true)">最佳性能</button><small>切换模式会从当前状态重新规划，保留已完成的操作。</small></div>
+<div class="layout"><article class="scene"><div class="row"><span class="badge" id="status">当前状态</span><button class="link" onclick="resetView()">⟲　复位视角</button></div>
+<canvas id="cube"></canvas><div id="lesson"><strong id="piece"></strong><p id="reason"></p><details id="reveal"><summary id="ask"></summary><p id="answerText"></p></details><div class="row"><button id="locateBtn" onclick="findTarget()"></button><button id="peek" onclick="peek()">看本组结果</button><button id="focusBtn" onclick="focusMode=!focusMode;render()">显示全部颜色</button></div></div><div class="row"><small>拖动查看六面</small><span id="pose"></span><button onclick="showGrip()">翻面了？同步握法</button></div></article>
+<article class="guide"><div class="row"><span class="badge" id="level"></span><small id="count"></small></div><progress id="bar"></progress>
+<div><h2 id="goal"></h2><p class="sub" id="why"></p></div>
+<div class="action"><div id="letter" class="symbol"></div><div><h2 id="turn"></h2><p id="detail" class="sub"></p></div></div>
+<div class="steps" id="queue"></div>
+<div class="row stretch"><button id="play" onclick="play()">▷　演示这一步</button><button id="speed" onclick="slow=!slow;this.textContent=slow?tr('0.5× 慢速','0.5× Slow'):tr('1× 正常','1× Normal')">1× 正常</button></div>
+<div class="row"><button id="prev" onclick="advance(-1)">← 上一步</button><button class="primary" id="next" onclick="advance(1)">拧好了，下一步 →</button></div>
+<small>空格键确认 · 上一步仅回退屏幕，实物需自行拧回。</small></article></div>
+<div id="path" class="path"></div><footer><button class="link" onclick="demo()">载入示例</button>　<button class="link" onclick="openScan()">跟丢了？重新扫描 ↗</button></footer></main>
+<dialog id="help"><div class="row"><h2>第一次玩魔方</h2><button onclick="$('help').close()">关闭</button></div>
+<p>先找每面的中心块。两种颜色的小块叫棱块，三种颜色的叫角块。还原时，每一格都要和所在面的中心同色。</p>
+<p>本版使用标准配色。黄心在上、绿心朝你时，右边是橙色，左边是红色，背面是蓝色，底面是白色。</p>
+<p>U 顶、D 底、L 左、R 右、F 前、B 后。每次只转最外一层。想象自己正对要转的面，单个字母表示顺时针转 90°，带 ' 表示逆时针，带 2 表示转半圈。</p>
+<p>不小心整颗翻转时，点“同步握法”，选择上面和朝向自己的中心色。演示会自动回到起点。确认后屏幕才前进一步。中途颜色暂时散开很正常，一组动作完成后再检查。</p>
+<p>如果拧错了某一层，再重新扫描六面。新状态通过检查后才会替换旧进度。摄像头仅在扫描时使用。</p></dialog>
+<dialog id="holding"><div class="row"><h2>同步手里的朝向</h2><button onclick="$('holding').close()">取消</button></div><p>不用转回原位。只看中心块，选择你现在的握法。</p>朝天的是哪种颜色？<div class="swatches" id="ups"></div>朝向你的是哪种颜色？<div class="swatches" id="fronts"></div><div class="row"><button onclick="setGrip(0,2)">恢复黄上绿前</button><button class="primary" id="useGrip" onclick="setGrip(upPick,frontPick)">同步并继续</button></div><p class="sub">只改变视角和指令，保留当前步骤。如果拧错了某一层，请重新扫描。</p></dialog>
+<dialog id="match"><h2>再看一格就能缩小范围</h2><p id="question"></p><div class="grid" id="questionGrid"></div><div class="swatches" id="choices"></div><button onclick="$('match').close()">返回核对</button></dialog>
+<dialog id="scan"><div class="row"><h2><span id="scanTitle">连续扫描 · 镜像预览</span></h2><button onclick="$('scan').close()">取消</button></div>
+<div class="tabs" id="tabs"></div><h2 id="orient"></h2><p class="sub" id="instruction">任选一面填满白框，正对镜头停约 1 秒，看到 ✓ 再整颗翻面。哪条边朝上都行，请勿单独拧层。</p>
+<div class="capture"><div class="cam"><video id="video" autoplay playsinline muted></video><div class="overlay"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b id="live">等待摄像头</b></div>
+<div id="autoPanel" hidden><div id="target"></div><h2 id="autoNote"></h2><progress id="steady" max="1" value="0"></progress><small>只在本机采样，不保存视频</small><button onclick="pauseScan()">暂停与核对</button></div>
+<div id="editPanel"><div class="row"><button id="toggle" onclick="toggleScan()">暂停扫描</button><button onclick="retryFace()">重拍此面</button></div><div class="grid" id="grid"></div><div class="palette" id="palette"></div><center><small id="editNote">镜像九宫格 · 选色后点格子修改</small></center></div></div>
+<p id="msg"></p><div class="row"><button onclick="manual()">手动填色</button><button class="link" onclick="recalibrate()">重新校准</button><small id="total"></small><button class="primary" id="accept" onclick="accept()"></button></div></dialog>
+<dialog id="startPose" style="max-width:430px;text-align:center"><div class="badge">六面已识别</div><h2 style="margin:20px 0">🟡 黄心朝上　🟢 绿心朝你</h2><p>请整颗翻到这个方向，保持各层不动。以后每拧完一步按空格即可。</p><button class="primary" onclick="$('startPose').close()">开始跟练</button> <button onclick="$('startPose').close();showGrip()">换个握法</button></dialog>
+<script>
+let en=false,fast=false,preview=false,marks=[],focusMode=true
+try{en=localStorage.cubeLang=='en';fast=localStorage.cubeFast=='1'}catch{}
+const tr=(cn,eng)=>en?eng:cn
+function switchLang(){
+ try{localStorage.cubeLang=en?'zh':'en';location.reload()}catch{location.hash=en?'zh':'en';location.reload()}
+}
+if(typeof location!='undefined'&&['#zh','#en'].includes(location.hash))en=location.hash=='#en'
+function changeMode(value){
+ if(value==fast)return
+ let current=plan[index]?.s||done
+ fast=value
+ try{localStorage.cubeFast=fast?'1':'0'}catch{}
+ load(current,example)
+}
+function lesson(){
+ let a=plan[index],end=index+1,start=index
+ if(a&&!fast){
+ while(start&&plan[start-1].target==a.target)start--
+ while(end<plan.length&&plan[end].target==a.target)end++
+ }
+ return {start,end,after:plan[end]?.s||done}
+}
+function highlights(s){
+ let a=plan[index]
+ if(!a||fast||!focusMode)return []
+ let ids=a.stage<3?[a.target]:stages[a.stage][2]
+ let pos=locate(s)
+ return ids.flatMap(i=>groups[pos[i]])
+}
+function peek(){
+ if(anim)stop()
+ preview=!preview
+ $('peek').textContent=preview?tr('回到当前状态','Back to current state'):tr('看本组结果','Preview result')
+ $('status').textContent=preview?tr('本组目标 · 未前进','Goal preview · no progress saved'):tr('当前状态','Current state')
+ draw()
+}
+function coach(a){
+ $('learn').className=fast?'':'primary';$('quick').className=fast?'primary':''
+ $('lesson').hidden=!a||fast
+ $('path').hidden=fast
+ $('path').style.display=fast?'none':'grid'
+ $('peek').textContent=tr('看本组结果','Preview result')
+ $('focusBtn').textContent=focusMode?tr('显示全部颜色','Full color'):tr('高亮目标','Highlight target')
+ $('queue').style.flexWrap='wrap'
+ if(!a)return
+ if(fast){
+ $('level').textContent=tr('最佳性能 · 少步优先','Performance · fewer turns')
+ $('goal').textContent=tr('快速还原','Quick solve')
+ $('why').textContent=tr('同一面转 90° 或 180° 都计一步。当前路线经过搜索优化，不保证最短。','A quarter or half turn counts as one move. This search favors short solutions and may miss the optimum.')
+ return
+ }
+ let {start,end,after}=lesson(),k=a.stage,ids=groups[a.target],pos=locate(a.s)[a.target]
+ let label=ids.map(i=>names[faces.indexOf(done[i])]).join(en?' / ':'')
+ let locationName=groups[pos].map(i=>localMove(done[i])).map(f=>(en?['top','right','front','bottom','left','back']:'顶右前底左后')[faces.indexOf(f)]).join(en?' · ':'')
+ let title=k<3?tr('找'+label+(k==1?'角块':'棱块')+' · 现在在'+locationName,label+(k==1?' corner':' edge')+' · '+locationName):stages[k][0]
+ const why=[
+ tr('白色只决定一面。看另一种颜色，它决定这条棱属于十字的哪一臂。','White tells you which face. The second color tells you which arm of the cross.'),
+ tr('三个颜色共同决定唯一的角位。观察侧层打开后，顶层怎样把角块带进这个位置，再合回侧层。','Three colors identify one corner slot. Watch a side open, the top move a corner into place, and the side close.'),
+ tr('没有白色或黄色的棱属于中层。插入时会暂时移开一个白角，再把它带回原位。','An edge without white or yellow belongs in the middle. Inserting it temporarily displaces a white corner, then restores it.'),
+ tr('只看四条黄棱。先让黄色都朝黄心那一面，侧面颜色可以稍后再对齐。','Watch the four yellow edges. Point their yellow stickers toward the yellow face. Side colors can wait.'),
+ tr('只看四个黄角。转正角块和把它交换到正确的位置是两个任务，这一组先解决朝向。','Watch the yellow corners. Twisting a corner and swapping it into place are separate tasks. Start with orientation.'),
+ tr('黄面全黄也可能没有还原。看侧面颜色，找出位置不对的角块和棱块。','A solid yellow face can hide misplaced pieces. Look at the side colors to spot corners and edges that need to swap.')
+ ]
+ let question=k<3?tr('它应该夹在哪些中心之间？','Which centers meet at its destination?'):tr('做完整组后，检查什么？','What should you check after this sequence?')
+ let check=k<3?tr('让'+label+'各色分别贴近同色中心。整组结束时，每个贴纸都应与所在面的中心同色。','Find the meeting point of the '+label+' centers. Each sticker on this piece should match its center at the end.'):[null,null,null,tr('四条黄棱围成十字，前两层保持完整。','Four yellow edges form a cross. The first two layers are intact.'),tr('九格全黄，前两层仍完整。','All nine stickers are yellow. The first two layers are intact.'),tr('六面各自同色，尤其要检查背面。','All six faces are solid. Check the back too.')][k]
+ $('piece').textContent=title
+ $('reason').textContent=effect(a,pos,end);$('locateBtn').textContent=tr('看目标','Find target')
+ $('why').textContent=why[k]
+ $('ask').textContent=question
+ $('answerText').textContent=check
+ $('reveal').open=false
+ $('count').textContent=tr('本组 ','Group move ')+(index-start+1)+' / '+(end-start)
+ $('queue').innerHTML=plan.slice(start,end).map((x,j)=>'<b class="'+(j+start==index?'active':j+start<index?'past':'')+'">'+localMove(x.m)+'</b>').join('')
+}
+function findTarget(){
+ if(anim)stop()
+ let a=plan[index],s=preview?lesson().after:a.s
+ let p=relative(a.stage<3?tiles[locate(s)[a.target]].p:norm[0],axes)
+ yaw=-Math.atan2(p[0],p[2]);pitch=Math.atan2(p[1],Math.hypot(p[0],p[2]))
+ focusMode=true
+ $('focusBtn').textContent=tr('显示全部颜色','Full color')
+ $('status').textContent=preview?tr('本组目标 · 观察视角','Goal · inspection view'):tr('观察视角 · 实物不动','Inspect · keep your grip')
+ draw()
+}
+function effect(a,pos,end){
+ let k=a.stage
+ if(k<3){
+ let next=moves[a.m][pos]
+ let where=i=>groups[i].map(j=>localMove(done[j])).map(f=>(en?['top','right','front','bottom','left','back']:'顶右前底左后')[faces.indexOf(f)]).join(en?' / ':'')
+ if(index+1==end)return tr('最后一转。检查目标块是否归位，之前拼好的部分也应恢复。','Last turn. Check this piece and the parts solved before this group.')
+ if(next==pos)return tr('目标块这一步不动。观察哪些位置被移开，再看下一转如何利用空出的位置。','The target stays still. Watch which pieces move away and how the next turn uses that space.')
+ if(next==a.target)return tr('目标块这一步会归位。继续观察之前移开的块如何回去。','This turn places the target. Watch how the displaced pieces return.')
+ return tr('先猜它会去哪里，再看演示。下一站在','Predict where it lands, then play the move. Next position — ')+where(next)
+ }
+ if(k==5)return tr('先看侧面。当前有 ','Look along the sides. ')+stages[5][2].filter(i=>locate(a.s)[i]==i).length+tr(' / 8 个顶层块完全归位。中途可能暂时减少。',' / 8 last-layer pieces are solved. This can dip during a sequence.')
+ return tr('数一数黄心面上的黄色','On the yellow face, count yellow ')+(k==3?tr('棱','edges'):tr('角','corners'))+' · '+stages[k][2].filter(i=>a.s[i]=='U').length+' / 4'
+}
+if(en&&typeof document.createTreeWalker=='function'){
+ document.documentElement.lang='en'
+ const labels={"CubeSense · 魔方私教": "CubeSense · Cube Coach", "●　本地运行": "● Offline", "入门指南　?": "Guide ?", "三阶魔方 · 跟练": "3×3 Cube Coach", "⛶　扫描我的魔方": "⛶ Scan my cube", "当前状态": "Current state", "⟲　复位视角": "⟲ Reset view", "拖动查看六面": "Drag to inspect", "翻面了？同步握法": "Sync grip", "▷　演示这一步": "▷ Play move", "1× 正常": "1× Normal", "← 上一步": "← Back", "拧好了，下一步 →": "Done, next →", "空格键确认 · 上一步仅回退屏幕，实物需自行拧回。": "Space confirms a move. Back only changes the screen. Undo the turn on your cube too.", "载入示例": "Load demo", "跟丢了？重新扫描 ↗": "Lost your place? Rescan ↗", "第一次玩魔方": "Your first solve", "关闭": "Close", "先找每面的中心块。两种颜色的小块叫棱块，三种颜色的叫角块。还原时，每一格都要和所在面的中心同色。": "Centers set the color of each face. Edges have two colors and corners have three. Each sticker should match its center.", "本版使用标准配色。黄心在上、绿心朝你时，右边是橙色，左边是红色，背面是蓝色，底面是白色。": "Standard scheme, yellow up and green toward you. Orange is right, red left, blue behind and white underneath.", "U 顶、D 底、L 左、R 右、F 前、B 后。每次只转最外一层。想象自己正对要转的面，单个字母表示顺时针转 90°，带 ' 表示逆时针，带 2 表示转半圈。": "U top, D bottom, L left, R right, F front, B back. Turn only the outer layer. Look directly at that face. A letter means 90° clockwise, a prime (′) reverses it and 2 means a half turn.", "不小心整颗翻转时，点“同步握法”，选择上面和朝向自己的中心色。演示会自动回到起点。确认后屏幕才前进一步。中途颜色暂时散开很正常，一组动作完成后再检查。": "Use Sync grip if you rotate the whole cube. Demos reset automatically. Confirm each move and check your work at the end of a group.", "如果拧错了某一层，再重新扫描六面。新状态通过检查后才会替换旧进度。摄像头仅在扫描时使用。": "Rescan after a wrong turn. A valid scan replaces the previous plan. The camera only runs during scanning.", "同步手里的朝向": "Sync your grip", "取消": "Cancel", "不用转回原位。只看中心块，选择你现在的握法。": "Choose centers to match your current grip.", "朝天的是哪种颜色？": "Which center faces up?", "朝向你的是哪种颜色？": "Which center faces you?", "恢复黄上绿前": "Yellow up, green front", "同步并继续": "Apply grip", "只改变视角和指令，保留当前步骤。如果拧错了某一层，请重新扫描。": "Your progress stays the same. Rescan if you turned a layer by mistake.", "再看一格就能缩小范围": "Check one sticker", "返回核对": "Back to review", "连续扫描 · 镜像预览": "Live scan · Mirror view", "任选一面填满白框，正对镜头停约 1 秒，看到 ✓ 再整颗翻面。哪条边朝上都行，请勿单独拧层。": "Show a full face and hold still. Rotate the whole cube after the check mark.", "等待摄像头": "Waiting for camera", "只在本机采样，不保存视频": "Local processing. No video saved.", "暂停与核对": "Pause and review", "暂停扫描": "Pause", "重拍此面": "Retake", "镜像九宫格 · 选色后点格子修改": "Mirror view · Pick a color to edit", "手动填色": "Manual entry", "重新校准": "Recalibrate", "六面已识别": "Six faces captured", "🟡 黄心朝上　🟢 绿心朝你": "🟡 Yellow up · 🟢 Green front", "请整颗翻到这个方向，保持各层不动。以后每拧完一步按空格即可。": "Turn the whole cube into this position. Press Space after each move.", "开始跟练": "Begin", "换个握法": "Change grip", "理解教学": "Learn", "最佳性能": "Performance", "English": "中文", "切换模式会从当前状态重新规划，保留已完成的操作。": "Changing mode replans from your confirmed state.", "看本组结果": "Preview result", "显示全部颜色": "Full color"}
+ let walker=document.createTreeWalker(document.documentElement,4)
+ while(walker.nextNode()){let node=walker.currentNode;if(Object.hasOwn(labels,node.data))node.data=labels[node.data]}
+}
+const faces='URFDLB', names=[tr('黄',"Yellow"),tr('橙',"Orange"),tr('绿',"Green"),tr('白',"White"),tr('红',"Red"),tr('蓝',"Blue")], colors=['#ffda38','#ff842f','#16c88b','#f1f5ff','#f54b58','#408bff']
+const done=Array.from(faces,f=>f.repeat(9)).join('')
+const norm=[[0,1,0],[1,0,0],[0,0,1],[0,-1,0],[-1,0,0],[0,0,-1]]
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), add=(a,b,k=1)=>a.map((v,i)=>v+k*b[i]),cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d]
+function rotate(v,n,t){let c=Math.cos(t),s=Math.sin(t);return add(add(v.map(x=>x*c),cross(n,v),s),n,dot(v,n)*(1-c))}
+const tiles=Array.from(done,(f,i)=>{
+ let n=norm[faces.indexOf(f)],u=f=='U'?norm[5]:f=='D'?norm[2]:norm[0],r=cross(u,n)
+ return {p:add(add(n,r,i%3-1),u,1-Math.floor(i%9/3)),n,r,u}
+})
+const moves={}, keys=tiles.map(t=>t.p+';'+t.n)
+for(let f of faces)for(let end of ['',"'",'2']){
+ let n=norm[faces.indexOf(f)],turn=v=>rotate(v,n,(end=="'"?1:end=='2'?2:-1)*Math.PI/2).map(Math.round)
+ moves[f+end]=tiles.map(({p,n:a},i)=>dot(p,n)==1?keys.indexOf(turn(p)+';'+turn(a)):i)
+}
+function apply(s,m){let a=[];moves[m].forEach((j,i)=>a[j]=s[i]);return a.join('')}
+const inverse=a=>a.slice().reverse().map(m=>m.endsWith('2')?m:m.length==2?m[0]:m+"'")
+function algs(...seq){
+ let out=[['U'],["U'"],['U2']]
+ for(let s of seq)for(let k=0;k<4;k++){
+ let a=s.replace(/[FRBL]/g,f=>'FRBL'[('FRBL'.indexOf(f)+k)%4]).split(' ')
+ out.push(a,inverse(a))}
+ return out
+}
+const stages=[
+ [tr('白色十字',"White cross"),tr('让四条白棱朝下，侧面的颜色也要对齐中心。',"Match each white edge to both centers."), [28,30,32,34],Object.keys(moves).map(m=>[m])],
+ [tr('白色底层',"White corners"),tr('把带白色的角块送回三个中心色相交的位置。',"Place each corner between its three centers."),[27,29,33,35],algs("R U R'","R U' R'","R U2 R'")],
+ [tr('中层棱块',"Middle layer"),tr('把不含黄色的棱块放到中间一层。',"Insert the middle edges."),[23,14,50,41],algs("U R U' R' U' F' U F")],
+ [tr('黄色十字',"Yellow cross"),tr('让顶面的四条棱都露出黄色，先不用管侧面。',"Orient the yellow edges."),[1,3,5,7],algs("F R U R' U' F'"),true],
+ [tr('黄色顶面',"Yellow face"),tr('调整四个角的朝向，让整个顶面变黄。',"Orient the yellow corners."),[0,2,6,8],algs("R U R' U R U2 R'"),true],
+ [tr('顶层归位',"Last layer"),tr('交换顶层角块和棱块，直到四个侧面都对齐。',"Permute the last pieces."),[0,2,6,8,1,3,5,7],algs("R U R' U' R' F R2 U' R' U' R U R' F'","R U' R U R U R U' R' U' R2")]
+]
+const groups=tiles.map(({p})=>tiles.flatMap((t,j)=>String(p)==String(t.p)?[j]:[]))
+const signature=(s,g)=>g.map(i=>s[i]).sort().join('')
+function locate(s){
+ let ids=groups.map((g,i)=>groups.findIndex((h,j)=>s[j]==done[i]&&signature(done,g)==signature(s,h)))
+ if(new Set(ids).size!=54||ids.includes(-1))throw Error(tr('有重复或缺失的色块组合。请核对每面的朝向和颜色。',"Missing or repeated pieces. Check the colors and orientation."))
+ return ids
+}
+function search(start,target,actions,unordered){
+ const code=a=>String.fromCharCode(...(unordered?a.slice().sort((a,b)=>a-b):a))
+ let goal=code(target),q=[code(start)],prev=[-1],via=[null],seen=new Set(q)
+ for(let i=0;i<q.length;i++){
+ let k=q[i]
+ if(k==goal){let path=[];while(i){path.unshift(via[i]);i=prev[i]}return path.flat()}
+ for(let [a,perm] of actions){
+ let next=code(Array.from(k,c=>perm[c.charCodeAt(0)]))
+ if(!seen.has(next)){seen.add(next);prev.push(i);via.push(a);q.push(next)}
+ }}
+ throw Error(tr('当前状态无法还原。请检查各面的上边方向和角块、棱块颜色。',"Unsolvable state. Check the edges and corners."))
+}
+function solve(s){
+ for(let i=0;i<6;i++)if(s[i*9+4]!=faces[i]||s.split(faces[i]).length!=10)throw Error(tr('请检查中心色，每种颜色应有 9 格。',"Check the centers. Each color needs nine stickers."))
+ let pos=locate(s),plan=[]
+ stages.forEach(([, ,ids,actions,unordered],stage)=>{
+ let perms=actions.map(a=>[a,tiles.map((_,i)=>a.reduce((j,m)=>moves[m][j],i))])
+ for(let count=stage<3?1:ids.length;count<=ids.length;count++){
+ let goal=ids.slice(0,count),path=search(goal.map(i=>pos[i]),goal,perms,unordered)
+ for(let m of path){plan.push({s,m,stage,target:goal.at(-1)});s=apply(s,m);pos=pos.map(j=>moves[m][j])}
+ }
+ })
+ if(s!=done)throw Error(tr('有色块朝向异常，请核对六面。',"Invalid orientation. Check all six faces."))
+ return plan
+}
+// Each corner uses the same handedness, starting on the U/D sticker.
+// Edges start on U/D or, in the middle layer, on F/B.
+const pieces=[2,3].map(size=>groups.filter((g,i)=>g[0]==i&&g.length==size).map(g=>{
+ let a=g.slice().sort((i,j)=>'UDFBRL'.indexOf(done[i])-'UDFBRL'.indexOf(done[j]))
+ if(size==3&&dot(cross(tiles[a[0]].n,tiles[a[1]].n),tiles[a[2]].n)<0)[a[1],a[2]]=[a[2],a[1]]
+ return a
+}))
+const reference=pieces.map(list=>new Map(list.map((g,i)=>[signature(done,g),[i,g.map(j=>done[j]).join('')]])))
+function legal(s){
+ let parity=0
+ for(let k=0;k<2;k++){
+ let perm=[],twist=0
+ for(let g of pieces[k]){
+ let match=reference[k].get(signature(s,g))
+ if(!match||perm.includes(match[0]))return false
+ let [id,ref]=match,actual=g.map(i=>s[i]).join(''),offset=(ref+ref).indexOf(actual)
+ if(offset<0)return false
+ twist+=offset
+ for(let v of perm)if(v>id)parity^=1
+ perm.push(id)
+ }
+ if(twist%(k+2))return false
+ }
+ return !parity
+}
+const spin=s=>[6,3,0,7,4,1,8,5,2].map(i=>s[i]).join('')
+function align(s){
+ let variants=norm.map((_,i)=>{
+ let a=s.slice(9*i,9*i+9),b=spin(a),c=spin(b)
+ return [...new Set([a,b,c,spin(c)])]
+ }),options=[]
+ function walk(i,prefix){
+ if(i==6){if(legal(prefix))options.push(prefix);return}
+ for(let v of variants[i])walk(i+1,prefix+v)
+ }
+ walk(0,'')
+ return options
+}
+function basis(top,front){return [cross(norm[top],norm[front]),norm[top],norm[front]]}
+function relative(v,axes){return axes.map(n=>dot(v,n))}
+let topColor=0,frontColor=2,axes=basis(0,2)
+function grip(up,front){
+ if(!norm[up]||!norm[front]||dot(norm[up],norm[front]))return
+ topColor=up;frontColor=front;axes=basis(up,front)
+}
+function localMove(m){
+ if(!m)return ''
+ let n=relative(norm[faces.indexOf(m[0])],axes)
+ return faces[norm.findIndex(v=>dot(n,v)==1)]+m.slice(1)
+}
+let databases
+function coordinates(s){
+ return pieces.map((list,k)=>list.map(g=>{
+ let [id,ref]=reference[k].get(signature(s,g))
+ return [id,(ref+ref).indexOf(g.map(i=>s[i]).join(''))]
+ }))
+}
+function makePhase(second){
+ const actions=Object.keys(moves).filter(m=>!second||'UD'.includes(m[0])||m.endsWith('2'))
+ const transforms=actions.map(m=>coordinates(apply(done,m)))
+ const width=actions.length
+ const middle=pieces[0].map(g=>g.every(i=>tiles[i].p[1]==0))
+ function encode(q){
+ let [e,c]=q
+ return second?[c.map(x=>x[0]),e.filter((_,i)=>!middle[i]).map(x=>x[0]),e.filter((_,i)=>middle[i]).map(x=>x[0])]:
+ [c.map(x=>x[1]),e.map(x=>x[1]),e.map(x=>+middle[x[0]])]
+ }
+ const key=v=>String.fromCharCode(...v)
+ const tables=encode(coordinates(done)).map((start,k)=>{
+ let states=[start],ids=new Map([[key(start),0]]),table=new Uint16Array(40320*width)
+ const changes=transforms.map(q=>{
+ let list=q[k==0?1:0]
+ if(!second||!k)return list
+ let subset=list.map((_,i)=>i).filter(i=>middle[i]==(k==2))
+ return subset.map(i=>[subset.indexOf(list[i][0]),0])
+ })
+ for(let i=0;i<states.length;i++){
+ let a=states[i]
+ for(let j=0;j<width;j++){
+ let next=changes[j].map(([src,delta])=>second||k==2?a[src]:(a[src]+delta)%(3-k)),code=key(next)
+ if(!ids.has(code)){ids.set(code,states.length);states.push(next)}
+ table[i*width+j]=ids.get(code)
+ }}
+ return {table,ids}
+ })
+ const [A,B,C]=tables.map(t=>t.table),n=tables[2].ids.size
+ function distances(k){
+ let t=tables[k],size=t.ids.size*n,distances=new Uint8Array(size).fill(255),q=new Uint32Array(size),end=1
+ distances[0]=0
+ for(let i=0;i<end;i++){
+ let x=q[i],a=Math.floor(x/n)*width,b=(x%n)*width
+ for(let j=0;j<width;j++){
+ let y=t.table[a+j]*n+C[b+j]
+ if(distances[y]==255){distances[y]=distances[x]+1;q[end++]=y}
+ }}
+ return distances
+ }
+ let ac=distances(0),bc=distances(1),faceIds=actions.map(m=>faces.indexOf(m[0]))
+ return (s,limit,visit)=>{
+ let path=[],nodes=0
+ function dfs(a,b,c,d,last){
+ if(ac[a*n+c]>d||bc[b*n+c]>d)return false
+ if(!d)return visit(path.slice())
+ if(++nodes>3000000)return true
+ for(let j=0;j<width;j++){
+ let f=faceIds[j]
+ if(f==last||f+3==last)continue
+ path.push(actions[j])
+ if(dfs(A[a*width+j],B[b*width+j],C[c*width+j],d-1,f))return true
+ path.pop()
+ }
+ return false
+ }
+ let [a,b,c]=encode(coordinates(s)).map((v,i)=>tables[i].ids.get(key(v)))
+ for(let d=0;d<=limit;d++)if(dfs(a,b,c,d,-1))break
+ }
+}
+function compact(seq){
+ let out=[]
+ for(let m of seq){
+ if(out.at(-1)?.[0]!=m[0])out.push(m)
+ else{let amount=x=>x[1]=='2'?2:x[1]?3:1,t=(amount(out.pop())+amount(m))%4
+ if(t)out.push(m[0]+['','','2',"'"][t])}
+ }
+ return out
+}
+function quickPlan(s,normal){
+ if(!normal.length)return []
+ if(!databases)databases=[makePhase(false),makePhase(true)]
+ let best=compact(normal.map(a=>a.m))
+ for(let pass=0;pass<2&&best.length>20;pass++){
+ for(let up of [0,1,2]){
+ let b=basis(up,up==2?0:2),labels=norm.map(n=>faces[norm.findIndex(x=>dot(relative(n,b),x)==1)]),tmp=[],tries=0
+ tiles.forEach(({p,n},i)=>tmp[keys.indexOf(relative(p,b)+';'+relative(n,b))]=labels[faces.indexOf(s[i])])
+ let start=tmp.join('')
+ databases[0](start,12,p=>{
+ if(pass&&++tries<=8)return false
+ if(!pass)tries++
+ let mid=p.reduce(apply,start)
+ databases[1](mid,Math.min(pass?20-p.length:18,best.length-p.length-1),q=>{
+ let cand=compact(p.concat(q)).map(m=>faces[labels.indexOf(m[0])]+m.slice(1))
+ if(cand.length<best.length)best=cand
+ return true
+ })
+ return tries>=(pass?1100:8)||best.length<=20
+ })
+ if(best.length<=20)break
+ }}
+ // Also search short positions, where a layer method can take a detour.
+ if(best.length<=20){
+ databases[0](s,Math.min(6,best.length-1),p=>{
+ if(p.reduce(apply,s)==done){best=p;return true}
+ return false
+ })
+ }
+ if(best.reduce(apply,s)!=done)return normal
+ return best.map(m=>{let item={s,m,stage:0};s=apply(s,m);return item})
+}
+const $=id=>document.getElementById(id),canvas=$('cube'),ctx=canvas.getContext('2d')
+let plan=[],index=0,initial,example,slow=false,anim=0,yaw=-.57,pitch=.47,drag
+function draw(t=0){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio
+ canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);ctx.translate(w/2,h/2)
+ const s=preview?lesson().after:plan[index]?.s||done,m=plan[index]?.m||'U',axis=norm[faces.indexOf(m[0])],angle=t*(m[1]=="'"?1:m[1]=='2'?-2:-1)*Math.PI/2
+ const view=v=>rotate(rotate(relative(v,axes),norm[0],yaw),norm[1],pitch),size=Math.min(w,h)/5.28
+ let polys=[],lit=highlights(s)
+ tiles.forEach(({p,n,r,u},i)=>{
+ let active=dot(p,axis)==1,trans=v=>view(active?rotate(v,axis,angle):v)
+ if(trans(n)[2]<.001)return
+ let center=add(p,n,.5),z=trans(center)[2]
+ function square(k,fill,rad){
+ let pts=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([a,b])=>{let [x,y]=trans(add(add(center,r,k*a),u,k*b));return [x*size,-y*size]})
+ ctx.beginPath()
+ for(let j=0;j<4;j++){
+ let a=pts[j],b=pts[(j+1)%4],c=pts[(j+2)%4]
+ let mid=a.map((x,i)=>(x+b[i])/2)
+ if(!j)ctx.moveTo(...mid)
+ ctx.arcTo(...b,...c,rad*size)
+ }
+ ctx.closePath();ctx.fillStyle=fill;ctx.fill()
+ }
+ polys.push([z,()=>{square(.507,'#070b11',.065);square(.452,colors[faces.indexOf(s[i])],.09);ctx.fillStyle='rgba(0,5,18,'+(n[0]?.13:n[2]?.035:0)+')';ctx.fill();if(lit.length&&!lit.includes(i)&&i%9!=4){ctx.fillStyle='#080e19ad';ctx.fill()}}])
+ })
+ polys.sort((a,b)=>a[0]-b[0]).forEach(x=>x[1]())
+}
+function stop(){preview=false;$('peek').textContent=tr("看本组结果","Preview result");cancelAnimationFrame(anim);anim=0;$('status').textContent=tr('当前状态',"Current state");draw()}
+function resetView(){yaw=-.57;pitch=.47;stop()}
+canvas.onpointerdown=e=>{if(anim)stop();canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+canvas.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.012;pitch=Math.max(-1.56,Math.min(1.56,pitch+(e.clientY-drag[1])*.012));drag=[e.clientX,e.clientY];draw()}}
+canvas.onlostpointercapture=()=>drag=null
+window.onresize=()=>draw()
+function play(){
+ resetView();let start=performance.now(),duration=(slow?1800:900)*(plan[index].m.endsWith('2')?1.4:1)
+ $('status').textContent=tr('演示中 · 结束后复位',"Demo \u00b7 resets at the end")
+ function frame(now){let t=Math.min(1,(now-start)/duration);draw((1-Math.cos(t*Math.PI))/2);if(now-start<duration+850)anim=requestAnimationFrame(frame);else stop()}
+ anim=requestAnimationFrame(frame)
+}
+function render(){
+ resetView()
+ let a=plan[index],k=a?.stage??6,m=localMove(a?.m),f=faces.indexOf(m[0]),actual=faces.indexOf(a?.m?.[0]),rev=m[1]=="'",half=m[1]=='2'
+ $('pose').innerHTML=spot(topColor)+tr('朝上　'," up \u00b7 ")+spot(frontColor)+tr('朝你'," facing you")
+ $('mode').textContent=example?tr('示例魔方 · 可先试用演示和下一步',"Demo cube \u00b7 Try the animation and Next"):tr('我的魔方 · 按已确认的步骤显示',"My cube \u00b7 Follows your confirmed moves")
+ $('scanBtn').textContent=example?tr('⛶　扫描我的魔方',"\u26f6 Scan my cube"):tr('⛶　重新扫描',"\u26f6 Rescan")
+ $('level').textContent=a?tr('阶段 0',"Stage 0")+(k+1)+' / 06':tr('已完成',"Complete")
+ $('count').textContent=a?tr('第 ',"Move ")+(index+1)+' / '+plan.length+tr(' 步'," moves"):tr('共 ',"Total ")+index+tr(' 步'," moves")
+ $('bar').max=plan.length||1;$('bar').value=a?index:plan.length||1
+ $('goal').textContent=a?stages[k][0]:tr('六面已还原',"Cube solved")
+ $('why').textContent=a?stages[k][1]:tr('检查实物，每面都应该只有一种颜色。',"Check all six faces for a single color each.")
+ $('letter').textContent=m||'✓';$('letter').style.color=colors[actual]||colors[2]
+ $('turn').textContent=a?(en?['Top · ','Right · ','Front · ','Bottom · ','Left · ','Back · '][f]:'顶右前底左后'[f])+tr('面',"")+(half?tr('转半圈',"half turn"):rev?tr('逆时针',"counterclockwise"):tr('顺时针',"clockwise")):tr('完成！',"Solved!")
+ let hints=[tr('顶层前排向左',"Top front row left"),tr('右层向上',"Right layer up"),tr('前面上排向右',"Front top row right"),tr('底层前排向右',"Bottom front row right"),tr('左层向下',"Left layer down"),tr('后面上排向左',"Back top row left")]
+ let hint=hints[f]||''
+ if(en&&rev)hint=['Top front row right','Right layer down','Front top row left','Bottom front row left','Left layer up','Back top row right'][f]
+ else if(rev)hint=hint.replace(/[左右上下]$/,c=>'右左下上'['左右上下'.indexOf(c)])
+ $('detail').textContent=a?names[actual]+tr('色中心 · '," center \u00b7 ")+(half?tr('任一方向 180°',"180\u00b0 either way"):hint+' 90°'):tr('可以再次扫描练习',"Scan again to practice")
+ $('queue').innerHTML=plan.slice(index,index+7).map(x=>'<b>'+localMove(x.m)+'</b>').join('')
+ $('path').innerHTML=stages.map(([title],i)=>'<div class="'+(i==k?'on':'')+'"><span>'+(i<k?'✓':'0'+(i+1))+'</span>'+title+'</div>').join('')
+ $('prev').disabled=!index;$('play').disabled=$('speed').disabled=!a;$('next').textContent=a?tr('拧好了，下一步 →',"Done, next \u2192"):tr('再扫一次',"Scan again")
+ $('queue').className=fast?'steps fast':'steps'
+ coach(a)
+ try{localStorage.cubeSense=JSON.stringify({initial,index,example,topColor,frontColor})}catch{}
+}
+function advance(delta){if(index==plan.length&&delta>0)return openScan();index=Math.max(0,index+delta);render()}
+document.onkeydown=e=>{if(e.code=='Space'&&!document.querySelector('dialog[open]')&&!e.repeat){e.preventDefault();advance(1)}}
+function load(s,ex=false,i=0){let normal=solve(s);plan=fast?quickPlan(s,normal):normal;initial=s;example=ex;index=Math.min(i,plan.length);render()}
+function demo(){if(!example&&index<plan.length&&!confirm(tr('载入示例将替换当前进度。继续吗？',"Replace your current progress with the demo?")))return;load("R U F2 L D' B U2 F R2 U' L2".split(' ').reduce(apply,done),true)}
+try{let a=JSON.parse(localStorage.cubeSense);grip(a.topColor,a.frontColor);load(a.initial,a.example,a.index)}catch{example=true;demo()}
+const order=[2,1,5,4,0,3],video=$('video')
+let entries,face,pen,stream,request=0
+function openScan(){stop();manualOnly=false;paused=false;resetSession();$('scan').showModal();choose(0);camera()}
+function choose(i){face=i;pen=order[i];$('msg').textContent='';editor()}
+function editor(){
+ let f=order[face],complete=!entries.includes('?')
+ $('tabs').innerHTML=order.map((x,i)=>'<button style="--c:'+colors[x]+'" class="'+(face==i?'sel ':'')+(hasFace(x)?'saved':'')+'" onclick="choose('+i+')">'+names[x]+(entries.slice(x*9,x*9+9).includes('?')?'':' ✓')+'</button>').join('')
+ $('orient').textContent=tr('已收集 ',"Captured ")+order.filter(hasFace).length+tr(' / 6 面　·　'," / 6 \u00b7 ")+names[f]+tr('心预览'," preview")
+ $('scanTitle').textContent=manualOnly?tr('手动录入 · 实物视角',"Manual entry \u00b7 Direct view"):tr('连续扫描 · 镜像预览',"Live scan \u00b7 Mirror view")
+ $('editNote').textContent=manualOnly?tr('直接看实物，从左到右填色',"Copy your cube from left to right"):tr('镜像九宫格 · 选色后点格子修改',"Mirror view \u00b7 Pick a color and edit")
+ let cells=entries.slice(f*9,f*9+9)
+ $('grid').innerHTML=(manualOnly?cells:mirror(cells)).map((c,i)=>'<button style="background:'+(colors[faces.indexOf(c)]||'#30394a')+'" '+(i==4?'':'onclick="paint('+(manualOnly?i:flipIndex(i))+')"')+'>'+(i==4?names[f]:c=='?'?'·':'')+'</button>').join('')
+ $('palette').innerHTML=colors.map((c,i)=>'<button title="'+names[i]+'" class="'+(pen==i?'sel':'')+'" style="background:'+c+'" onclick="pen='+i+';editor()"></button>').join('')
+ $('total').textContent=names.map((n,i)=>n+entries.filter(c=>c==faces[i]).length).join(' ')
+ $('accept').textContent=complete?tr('检查并开始跟练 →',"Check and solve \u2192"):tr('下一面 →',"Next face \u2192");updateScan()
+}
+function paint(i){if(cal)manual();pauseScan();measurements[order[face]]=null;entries[order[face]*9+i]=faces[pen];editor()}
+function accept(){pauseScan();
+ if(entries.includes('?')){for(let j=1;j<=6;j++){let i=(face+j)%6;if(entries.slice(order[i]*9,order[i]*9+9).includes('?'))return choose(i)}}
+ checkFaces()
+}
+function release(){clearInterval(timer);request++;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null}
+$('scan').onclose=release
+async function camera(){
+ if(!profile&&!cal){
+ if(order.some(hasFace)&&!confirm(tr('首次开启镜头需要校准六色，将替换当前手动录入。继续吗？',"Calibration will replace manual input. Continue?")))return
+ resetSession(true)
+ }
+ release();manualOnly=false;editor();let token=request;clearStable()
+ try{let st=await navigator.mediaDevices.getUserMedia({video:true,audio:false});if(token!=request||!$('scan').open)return st.getTracks().forEach(t=>t.stop());video.srcObject=stream=st;
+ st.getVideoTracks()[0].onended=()=>{if(token!=request)return;release();pauseScan();$('msg').textContent=tr('镜头中断，已保留采样进度。请点打开镜头继续。',"Camera interrupted. Your samples are saved. Reopen the camera to continue.")}
+ await video.play();if(token!=request)return;resumeScan();timer=setInterval(tick,65)}
+ catch{if(token!=request)return;manual();$('msg').textContent=tr('镜头不可用，请在浏览器中允许摄像头权限，或手动填色。',"Allow camera access or enter colors manually.")}
+}
+function spot(i){return '<i class="dot" style="background:'+colors[i]+'"></i>'+names[i]+tr('心'," center")}
+let upPick,frontPick
+function swatches(list,sel,fn,blocked=()=>false){
+ return list.map(i=>'<button '+(blocked(i)?'disabled':'')+' class="'+(sel==i?'sel':'')+'" style="background:'+colors[i]+'" onclick="'+fn+'('+i+')">'+names[i]+'</button>').join('')
+}
+function showGrip(){resetView();upPick=topColor;frontPick=frontColor;showPicks();$('holding').showModal()}
+function pickTop(i){upPick=i;if(dot(norm[i],norm[frontPick]||norm[i]))frontPick=-1;showPicks()}
+function pickFront(i){frontPick=i;showPicks()}
+function showPicks(){
+ $('ups').innerHTML=swatches(order,upPick,'pickTop')
+ $('fronts').innerHTML=swatches(order,frontPick,'pickFront',i=>dot(norm[i],norm[upPick])!=0)
+ $('useGrip').disabled=frontPick<0
+}
+function setGrip(i,j){grip(i,j);$('holding').close();render()}
+const flipIndex=i=>i+2-2*(i%3),mirror=a=>a.map((_,i)=>a[flipIndex(i)])
+const hasFace=f=>!entries.slice(f*9,f*9+9).includes('?')
+let options,askIndex
+function checkFaces(){
+ pauseScan()
+ const s=entries.join(''),bad=names.filter((_,i)=>s.split(faces[i]).length!=10)
+ options=bad.length?[]:align(s);if(!options.length)options=correctColors(s);if(!options.length&&bad.length){$('msg').textContent=bad.join('、')+tr('的数量不对，每种应有 9 格。点上方色签检查，选色修改或重拍。'," counts are off. Each color needs 9. Select a tab to edit or rescan.");return}
+
+ if(!options.length){$('msg').textContent=tr('已尝试所有朝向，仍无法拼成合法状态。请核对颜色，若拧动过一层请重新扫描。',"No legal orientation found. Check colors or rescan if you turned a layer.");return}
+ narrow()
+}
+function narrow(){
+ if(options.length==1){
+ try{load(options[0]);grip(0,2);render();$('match').close();$('scan').close();$('startPose').showModal()}catch(e){$('msg').textContent=e.message}
+ return
+ }
+ let best=Infinity
+ for(let i=0;i<54;i++){
+ let counts=Array.from(faces,f=>options.filter(s=>s[i]==f).length)
+ if(Math.max(...counts)<best){best=Math.max(...counts);askIndex=i}
+ }
+ let i=askIndex,f=Math.floor(i/9),a=i%9
+ $('question').textContent=tr('还有 ',"Found ")+options.length+tr(' 种可能。请把'," possibilities. Hold ")+names[f]+tr('心朝自己、'," toward you and ")+names[f==0?5:f==3?2:0]+tr('心朝天，直接看实物。第 '," up. What color is in row ")+(1+Math.floor(a/3))+tr(' 行第 ',", column ")+(a%3+1)+tr(' 格是什么颜色？',"?")
+ $('questionGrid').innerHTML=Array.from({length:9},(_,j)=>'<button disabled style="opacity:1;background:'+(j==4?colors[f]:'#262f40')+'" class="'+(j==a?'ask':'')+'">'+(j==a?'?':j==4?names[f]:'')+'</button>').join('')
+ $('choices').innerHTML=swatches(order.filter(j=>options.some(s=>s[i]==faces[j])),-1,'answer')
+ if(!$('match').open)$('match').showModal()
+}
+function answer(i){options=options.filter(s=>s[askIndex]==faces[i]);narrow()}
+let timer,paused=true,last='',since=0,steadyFrames=0,recent=0,manualOnly=false
+const frameCanvas=document.createElement('canvas')
+frameCanvas.width=frameCanvas.height=300
+const reader=frameCanvas.getContext('2d',{willReadFrequently:true})
+function clearStable(){history=[];last='';steadyFrames=0;since=0;recent=0;video.parentElement.classList.remove('good')}
+function pauseScan(){paused=true;clearStable();$('live').textContent=tr('已暂停',"Paused");$('toggle').textContent=stream?tr('继续扫描',"Resume"):tr('打开镜头',"Open camera");editor()}
+function resumeScan(){paused=false;clearStable();$('toggle').textContent=tr('暂停扫描',"Pause");$('live').textContent=tr('请对准白框',"Align with frame");$('msg').textContent=tr('无需选择中心色。请慢慢翻动整颗魔方，不要单独拧层。',"Rotate the whole cube slowly. Keep the layers still.");editor()}
+function toggleScan(){if(!stream)camera();else if(paused)resumeScan();else pauseScan()}
+function manual(){cal=null;release();manualOnly=true;pauseScan();editor();$('live').textContent=tr('实物视角',"Direct view");$('msg').textContent=tr('把所选中心朝向自己，照着实物填色。每面可以独立转向。',"Face the selected center toward you and copy the colors.")}
+function retryFace(){if(cal){resumeScan();return}
+ let f=order[face];for(let i=0;i<9;i++)if(i!=4)entries[9*f+i]='?'
+ editor();if(stream)resumeScan();else camera()
+}
+// A camera-facing face is always stored in sensor order. Only its preview is mirrored.
+const sequence=[4,5,1,2,0,3]
+let profile=null,cal=null,history=[],measurements=[],pending=[],previousTime=-1
+try{
+ let p=JSON.parse(localStorage.cubePalette2)
+ if(Array.isArray(p)&&p.length===6&&p.every(x=>Array.isArray(x)&&x.length===6&&x.every(Number.isFinite)))profile=p
+}catch{}
+function feature([r,g,b]){
+ let max=Math.max(r,g,b,1),d=max-Math.min(r,g,b),s=d/max
+ let h=!d?0:Math.PI/3*(max==r?(g-b)/d:max==g?2+(b-r)/d:4+(r-g)/d)
+ let [R,G,B]=[r,g,b].map(x=>Math.pow(x/max,2.2))
+ let x=Math.cbrt((.4124*R+.3576*G+.1805*B)/.95047),y=Math.cbrt(.2126*R+.7152*G+.0722*B),z=Math.cbrt((.0193*R+.1192*G+.9505*B)/1.08883)
+ return [Math.cos(h)*s,Math.sin(h)*s,s*.7,2.3*(x-y),1.1*(y-z),.25*g/max]
+}
+const dist=(a,b)=>Math.sqrt(a.reduce((v,x,i)=>v+(x-b[i])**2,0))
+function median(a){a.sort((a,b)=>a-b);return a[Math.floor(a.length/2)]}
+function combine(a){return a[0].map((_,i)=>median(a.map(row=>row[i])))}
+function patch(data,x,y){
+ let pixels=[]
+ for(let r=y-16;r<=y+16;r+=4)for(let c=x-16;c<=x+16;c+=4){
+ let j=4*(r*300+c),v=[data[j],data[j+1],data[j+2]]
+ if(Math.max(...v)>42)pixels.push(v)
+ }
+ if(pixels.length<60)return null
+ let rgb=combine(pixels),v=feature(rgb)
+ if(pixels.filter(p=>dist(feature(p),v)<.19).length<56)return null
+ return {v,l:Math.max(...rgb)}
+}
+// Look around printed center caps. Require agreement across the ring so
+// a reflection or a neighboring sticker on one side cannot decide the color.
+function centerPatch(data){
+ let samples=[]
+ for(let i=0;i<32;i++){
+ let t=i*Math.PI/16
+ for(let r of [24,27,30]){
+ let x=150+Math.round(r*Math.cos(t)),y=150+Math.round(r*Math.sin(t)),j=(300*y+x)*4
+ let rgb=[data[j],data[j+1],data[j+2]]
+ if(Math.max(...rgb)>48)samples.push({rgb,v:feature(rgb),sector:i>>2})
+ }
+ }
+ if(samples.length<54)return null
+ let mid=feature(combine(samples.map(p=>p.rgb)))
+ let agree=samples.filter(p=>dist(p.v,mid)<.21)
+ if(agree.length<51||new Set(agree.map(p=>p.sector)).size<6)return null
+ let rgb=combine(agree.map(p=>p.rgb))
+ return {v:feature(rgb),l:Math.max(...rgb)}
+}
+function extract(data){
+ let grid=[]
+ for(let i=0;i<9;i++){
+ let p=i==4?centerPatch(data):patch(data,68+i%3*82,68+Math.floor(i/3)*82)
+ if(!p)return null
+ grid.push(p)
+ }
+ let edges=0
+ for(let i=0;i<9;i++)for(let step of [1,3]){
+ if(step==1?i%3==2:i>=6)continue
+ let b=i+step
+ if(dist(grid[i].v,grid[b].v)>.22){edges++;continue}
+ let x=68+i%3*82,y=68+Math.floor(i/3)*82
+ for(let t=24;t<=58;t++){
+ let j=((y+(step==3?t:0))*300+x+(step==1?t:0))*4
+ if(Math.max(data[j],data[j+1],data[j+2])<.82*Math.min(grid[i].l,grid[b].l)){edges++;break}
+ }
+ }
+ return edges>=4?grid.map(p=>p.v):null
+}
+function matches(v,f){
+ let h=(Math.atan2(v[1],v[0])*180/Math.PI+360)%360,s=v[2]/.7
+ if(f==3)return s<.31
+ if(s<.28)return false
+ return [h>23&&h<87,h<54||h>354,h>74&&h<186,false,h<31||h>316,h>164&&h<285][f]
+}
+function rank(v){return profile.map((p,f)=>({f,d:dist(v,p)})).sort((a,b)=>a.d-b.d)}
+function resetSession(force=false){
+ history=[];pending=[];measurements=[];previousTime=-1
+ cal=force||!profile?[]:null
+ entries=Array.from(done,(c,i)=>i%9==4?c:'?')
+}
+function recalibrate(){
+ if(order.some(hasFace)&&!confirm(tr('重新校准会清空本次扫描的面。继续吗？',"Clear the current scan and recalibrate?")))return
+ resetSession(true);manualOnly=false;choose(0)
+ if(stream)resumeScan();else camera()
+}
+function updateScan(){
+ let auto=!manualOnly&&!paused
+ $('scan').classList.toggle('auto',auto)
+ $('autoPanel').hidden=!auto
+ $('accept').hidden=auto
+ $('total').hidden=auto
+ $('scanTitle').textContent=manualOnly?tr('手动录入 · 实物视角',"Manual entry \u00b7 Direct view"):cal?tr('颜色校准 · 镜像预览',"Calibration \u00b7 Mirror view"):tr('连续扫描 · 镜像预览',"Live scan \u00b7 Mirror view")
+ $('instruction').textContent=manualOnly?tr('把所选中心朝向自己，直接按实物填色。',"Face the selected center toward you. Copy the colors as you see them."):cal?tr('按提示展示完整的一面，让中心块对准框中央。停稳约一秒，提示换色后整颗翻面。',"Show the requested face inside the frame. Hold for a second, then turn the whole cube when prompted."):tr('任意顺序慢慢翻面。让每一面短暂正对镜头、填满白框。无需选色或按快门。',"Show faces in any order. Briefly fill the frame with each face. Capture is automatic.")
+ if(!auto)return
+ let target=cal?sequence[cal.length]:-1
+ $('orient').textContent=cal?tr('请展示',"Show the ")+names[target]+tr('色中心的面'," center"):tr('已收集 ',"Captured ")+order.filter(hasFace).length+tr(' / 6 面'," / 6")
+ $('tabs').innerHTML=(cal?sequence:order).map(f=>'<div class="chip" style="border-color:'+colors[f]+'">'+names[f]+((cal?pending[f]:hasFace(f))?' ✓':target==f?' ●':'')+'</div>').join('')
+ $('target').style.background=cal?colors[target]:'#70ead1'
+ $('target').textContent=cal?names[target]:order.filter(hasFace).length+' / 6'
+ $('autoNote').textContent=cal?tr('校准第 ',"Calibrating ")+(cal.length+1)+tr(' / 6 面'," / 6"):tr('还差',"Still needed \u00b7 ")+order.filter(i=>!hasFace(i)).map(i=>names[i]).join('、')+tr('面',"")
+ $('steady').value=0
+}
+function storeGrid(grid,f){
+ let labels=grid.map(rank)
+ if(labels[4][0].f!=f||labels.some(a=>a[0].d>.54))return false
+ measurements[f]=labels
+ entries.splice(f*9,9,...labels.map(a=>faces[a[0].f]))
+ return true
+}
+function processGrid(grid,now){
+ let prompt=t=>{$('live').textContent=t;history=[];$('steady').value=0}
+ if(!grid)return prompt(tr('请将整面放入白框并避开反光',"Fit the face inside the frame and avoid glare"))
+ let f=cal?sequence[cal.length]:rank(grid[4])[0].f
+ if(cal){
+ if(!matches(grid[4],f))return prompt(tr('请展示',"Show the ")+names[f]+tr('色中心'," center"))
+ if(cal.some(p=>dist(p,grid[4])<.15))return prompt(tr('中心色与已录颜色过近，请调整光线',"Colors too similar. Adjust lighting."))
+ }else{
+ let best=rank(grid[4])
+ if(best[0].d>.39||best[1].d-best[0].d<.052)return prompt(tr('中心色不清晰，请稍微调整角度',"Tilt slightly for a clearer center"))
+ if(hasFace(f))return prompt('✓ '+names[f]+tr('面已收集，继续翻面'," captured. Turn cube."))
+ }
+ let first=history[0]
+ if(first&&(now-history.at(-1).time>330||first.f!=f||grid.some((p,i)=>dist(first.grid[i],p)>.245)))history=[]
+ history.push({time:now,grid,f})
+ let ratio=Math.min(1,(now-history[0].time)/(cal?1050:440),history.length/(cal?10:5))
+ $('steady').value=ratio
+ $('live').textContent=names[f]+tr('心 · 正在采样 '," \u00b7 Sampling ")+Math.round(ratio*100)+'%'
+ if(ratio<1)return
+ let combined=grid.map((_,i)=>combine(history.map(x=>x.grid[i])))
+ history=[]
+ if(cal){
+ let v=combined[4]
+ if(cal.some(p=>dist(p,v)<.16))return prompt(tr('颜色过近，请避开反光重新展示',"Colors too close. Avoid glare."))
+ cal.push(v);pending[f]=combined
+ if(cal.length==6){
+ profile=colors.map((_,i)=>pending[i][4]);cal=null
+ try{localStorage.cubePalette2=JSON.stringify(profile)}catch{}
+ for(let i of order)storeGrid(pending[i],i)
+ }
+ }else if(!storeGrid(combined,f))return prompt(tr('有格子颜色不清，请移开手指或调整角度',"Unclear colors. Adjust angle or move fingers."))
+ recent=now+450;video.parentElement.classList.add('good')
+ choose(order.indexOf(f))
+ $('live').textContent='✓ '+names[f]+tr('面已采样'," captured")
+ $('msg').textContent=cal?tr('请换到',"Now show the ")+names[sequence[cal.length]]+tr('色中心。'," center."): tr('已使用本地校准档案。只需展示剩余的面。',"Using saved colors. Show the remaining faces.")
+ if(!entries.includes('?'))checkFaces()
+}
+function tick(){
+ if(paused||!$('scan').open||!video.videoWidth||video.readyState<2||document.hidden)return
+ let now=performance.now()
+ if(now<recent||previousTime===video.currentTime)return
+ previousTime=video.currentTime
+ video.parentElement.classList.remove('good')
+ let w=video.videoWidth,h=video.videoHeight,l=Math.min(w,h)
+ reader.drawImage(video,(w-l)/2,(h-l)/2,l,l,0,0,300,300)
+ processGrid(extract(reader.getImageData(0,0,300,300).data),now)
+}
+// Only try low-margin warm-color changes. Preserve ambiguity across legal results.
+function correctColors(s){
+ let candidates=[]
+ for(let f of order)if(measurements[f])measurements[f].forEach((a,i)=>{
+ if(i==4||faces[a[0].f]!=s[9*f+i])return
+ for(let b of a.slice(1,3)){
+ let gap=b.d-a[0].d
+ if([0,1,4].includes(b.f)&&[0,1,4].includes(a[0].f)&&gap<.22)candidates.push({at:9*f+i,c:faces[b.f],gap})
+ }
+ })
+ candidates.sort((a,b)=>a.gap-b.gap);candidates=candidates.slice(0,9)
+ let results=new Set()
+ function test(a){
+ let x=[...s]
+ for(let change of a)x[change.at]=change.c
+ if([...faces].some(f=>x.filter(c=>c==f).length!=9))return
+ for(let solution of align(x.join('')))results.add(solution)
+ }
+ candidates.forEach((a,i)=>{test([a]);for(let b of candidates.slice(i+1))if(a.at!=b.at)test([a,b])})
+ return [...results]
+}
+</script></html>

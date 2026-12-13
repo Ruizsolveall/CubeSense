@@ -1,7 +1,7 @@
 const fs = require('node:fs')
 const read = file => fs.readFileSync(__dirname+'/'+file,'utf8')
 const app = read('index.html').split('<script>')[1].split('</script>')[0]
-for (const suite of ['orientation','scan','solver','modes']) {
+for (const suite of ['orientation','scan','solver','modes','free']) {
   const setup = suite === 'modes' ? "localStorage.cubeLang='en';localStorage.cubeFast='1'" : ''
   const code = [read('tests/dom.js'), setup, app, read('tests/'+suite+'.js')].join('\n')
   let seed = 42

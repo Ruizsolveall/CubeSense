@@ -1,5 +1,5 @@
-let en=false,fast=false,preview=false,marks=[],focusMode=true
-try{en=localStorage.cubeLang=='en';fast=localStorage.cubeFast=='1'}catch{}
+let en=true,fast=false,preview=false,marks=[],focusMode=true
+try{en=localStorage.cubeLang!='zh';fast=localStorage.cubeFast=='1'}catch{}
 const tr=(cn,eng)=>en?eng:cn
 function switchLang(){
  try{localStorage.cubeLang=en?'zh':'en';location.reload()}catch{location.hash=en?'zh':'en';location.reload()}

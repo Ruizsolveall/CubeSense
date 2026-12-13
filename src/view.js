@@ -62,7 +62,7 @@ function render(){
  coach(a)
  try{localStorage.cubeSense=JSON.stringify({initial,index,example,topColor,frontColor})}catch{}
 }
-function advance(delta){if(index==plan.length&&delta>0)return openScan();index=Math.max(0,index+delta);render()}
+function advance(delta){if(index==plan.length&&delta>0)return startScan();index=Math.max(0,index+delta);render()}
 document.onkeydown=e=>{if(e.code=='Space'&&!document.querySelector('dialog[open]')&&!e.repeat){e.preventDefault();advance(1)}}
 function load(s,ex=false,i=0){let normal=solve(s);plan=fast?quickPlan(s,normal):normal;initial=s;example=ex;index=Math.min(i,plan.length);render()}
 function demo(){if(!example&&index<plan.length&&!confirm(tr('载入示例将替换当前进度。继续吗？',"Replace your current progress with the demo?")))return;load("R U F2 L D' B U2 F R2 U' L2".split(' ').reduce(apply,done),true)}
